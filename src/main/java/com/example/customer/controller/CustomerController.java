@@ -16,6 +16,9 @@ import com.example.customer.service.ICustomerService;
 
 @RestController
 public class CustomerController {
+
+    private Long numberId = 1L;
+
     @Autowired
     private ICustomerService customerService;
 
@@ -34,6 +37,8 @@ public class CustomerController {
     // Crear un nuevo cliente
     @PostMapping("/customers")
     public CustomerDTO createCustomer(@RequestBody CustomerDTO customer) {
+        customer.setId(numberId);
+        numberId++;
         return customerService.createCustomer(customer);
     }
 
