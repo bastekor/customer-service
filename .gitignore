@@ -1,0 +1,31 @@
+# Java
+/target/
+
+# Maven
+/logs/
+*.log
+
+# IDEs
+# VSCode
+.vscode/
+
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# NetBeans
+nbproject/
+build/
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+.github/
