@@ -1,0 +1,30 @@
+# Configuración compartida entre todos los perfiles
+server:
+  servlet:
+    context-path: /@project.artifactId@
+
+spring:
+  application:
+    name: @project.artifactId@
+
+# Configuración de Actuator
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,env,info,metrics
+  endpoint:
+    health:
+      show-details: always
+    info:
+      enabled: true
+  info:
+    env:
+      enabled: true
+
+# Información de la aplicación
+info:
+  app:
+    name: @project.artifactId@
+    description: @project.description@
+    version: @project.version@

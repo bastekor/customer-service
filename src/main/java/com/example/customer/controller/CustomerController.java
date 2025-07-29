@@ -2,6 +2,9 @@ package com.example.customer.controller;
 
 import java.util.List;
 
+import jakarta.validation.Valid;
+
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -9,43 +12,114 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.customer.model.CustomerDTO;
 import com.example.customer.service.ICustomerService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+/**
+ * Controlador REST para operaciones sobre clientes.
+ * Expone endpoints para CRUD de clientes.
+ */
+@Slf4j
 @RestController
+@Tag(name = "Clientes", description = "Operaciones CRUD sobre clientes")
 public class CustomerController {
+    
     @Autowired
     private ICustomerService customerService;
 
-    // Obtener todos los clientes
+    /**
+     * Obtiene todos los clientes registrados.
+     * 
+     * @param adm El encabezado de administración
+     * @return Lista de todos los clientes
+     */
+    @Operation(summary = "Obtener todos los clientes", description = "Devuelve una lista de todos los clientes registrados.")
     @GetMapping("/customers")
-    public List<CustomerDTO> getAllCustomers() {
+    public List<CustomerDTO> getAllCustomers(@RequestHeader(name = "x-Bastokor-Adm") String adm) {
         return customerService.getAllCustomers();
     }
 
-    // Obtener un cliente por ID
+    /**
+     * Obtiene un cliente por su ID.
+     * 
+     * @param adm El encabezado de administración
+     * @param id El ID del cliente a obtener
+     * @return El cliente correspondiente al ID proporcionado
+     */
+    @Operation(summary = "Obtener cliente por ID", description = "Devuelve los detalles de un cliente específico basado en su ID.")
     @GetMapping("/customers/{id}")
-    public CustomerDTO getCustomerById(@PathVariable Long id) {
+    public CustomerDTO getCustomerById(@RequestHeader(name = "x-Bastokor-Adm") String adm,
+                                       @PathVariable Long id) {
         return customerService.getCustomerById(id);
     }
 
-    // Crear un nuevo cliente
+    /**
+     * Crea un nuevo cliente.
+     * 
+     * @param adm El encabezado de administración
+     * @param customer Los detalles del cliente a crear
+     * @return El cliente creado con su ID asignado
+     */
+    @Operation(summary = "Crear nuevo cliente", description = "Registra un nuevo cliente en el sistema.")
     @PostMapping("/customers")
-    public CustomerDTO createCustomer(@RequestBody CustomerDTO customer) {
+    public CustomerDTO createCustomer(@RequestHeader(name = "x-Bastokor-Adm") String adm,
+                                      @Valid @RequestBody CustomerDTO customer) {
+        log.info("Creando cliente: {}", customer);
+        log.debug("Creando cliente: {}", customer);
+
         return customerService.createCustomer(customer);
     }
 
-    // Actualizar un cliente existente
+    /**
+     * Actualiza un cliente existente.
+     * 
+     * @param adm El encabezado de administración
+     * @param id El ID del cliente a actualizar
+     * @param customer Los nuevos detalles del cliente
+     * @return El cliente actualizado
+     */
+    @Operation(summary = "Actualizar cliente", description = "Actualiza la información de un cliente existente.")
     @PutMapping("/customers/{id}")
-    public CustomerDTO updateCustomer(@PathVariable Long id, @RequestBody CustomerDTO customer) {
+    public CustomerDTO updateCustomer(@RequestHeader(name = "x-Bastokor-Adm") String adm,
+                                      @PathVariable Long id, @Valid @RequestBody CustomerDTO customer) {
         return customerService.updateCustomer(id, customer);
     }
 
-    // Eliminar un cliente
+    /**
+     * Elimina un cliente.
+     * 
+     * @param adm El encabezado de administración
+     * @param id El ID del cliente a eliminar
+     */
+    @Operation(summary = "Eliminar cliente", description = "Elimina un cliente del sistema basado en su ID.")
     @DeleteMapping("/customers/{id}")
-    public void deleteCustomer(@PathVariable Long id) {
+    public void deleteCustomer(@RequestHeader(name = "x-Bastokor-Adm") String adm,
+                               @PathVariable Long id) {
         customerService.deleteCustomer(id);
+    }
+    
+    /**
+     * Busca clientes por nombre.
+     * 
+     * @param adm El encabezado de administración
+     * @param name El nombre del cliente a buscar
+     * @param exactMatch Indica si la búsqueda debe ser por coincidencia exacta
+     * @return Lista de clientes que coinciden con el criterio de búsqueda
+     */
+    @Operation(summary = "Buscar clientes por nombre", description = "Devuelve una lista de clientes que coinciden con el nombre proporcionado.")
+    @GetMapping("/customers/search")
+    public List<CustomerDTO> searchCustomersByName(
+            @RequestHeader(name = "x-Bastokor-Adm") String adm,
+            @RequestParam(name = "name") String name,
+            @RequestParam(name = "exactMatch", required = false, defaultValue = "false") boolean exactMatch) {
+        
+        return customerService.searchCustomersByName(name, exactMatch);
     }
 }

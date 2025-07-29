@@ -1,0 +1,15 @@
+# Configuración para el perfil 'pro' usando Oracle
+spring:
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521:ORCL
+    driver-class-name: oracle.jdbc.OracleDriver
+    username: system
+    password: oracle
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    database-platform: org.hibernate.dialect.OracleDialect
+    properties:
+      hibernate:
+        format_sql: false
