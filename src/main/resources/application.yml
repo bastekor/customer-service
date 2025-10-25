@@ -28,3 +28,11 @@ info:
     name: @project.artifactId@
     description: @project.description@
     version: @project.version@
+
+logging:
+  level:
+    mx.bastekor: DEBUG
+
+flow-weaver:
+  debug:
+    recursive: true

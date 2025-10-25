@@ -5,22 +5,26 @@ import com.example.customer.mapper.CustomerMapper;
 import com.example.customer.model.Customer;
 import com.example.customer.model.CustomerDTO;
 import com.example.customer.repository.ICustomerRepository;
+import lombok.AllArgsConstructor;
+import mx.bastekor.flowweaver.annotation.AuditTrail;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
+@AllArgsConstructor
 public class CustomerServiceImpl implements ICustomerService {
     
     private final ICustomerRepository customerRepository;
     private final CustomerMapper customerMapper;
+    private final CustomerServiceImpl2 customerServiceImpl2;
 
-    @Autowired
-    public CustomerServiceImpl(ICustomerRepository customerRepository, CustomerMapper customerMapper) {
-        this.customerRepository = customerRepository;
-        this.customerMapper = customerMapper;
-    }
+//    @Autowired
+//    public CustomerServiceImpl(ICustomerRepository customerRepository, CustomerMapper customerMapper) {
+//        this.customerRepository = customerRepository;
+//        this.customerMapper = customerMapper;
+//    }
 
     @Override
     public List<CustomerDTO> getAllCustomers() {
@@ -38,10 +42,9 @@ public class CustomerServiceImpl implements ICustomerService {
     }
 
     @Override
+    @AuditTrail(flowCode = "CREATE_CUSTOMER", operationCode = "CREAR_CLIENTE_1", defaultDescription = "Creando un nuevo cliente A")
     public CustomerDTO createCustomer(CustomerDTO customerDTO) {
-        Customer customer = customerMapper.toEntity(customerDTO);
-        Customer savedCustomer = customerRepository.save(customer);
-        return customerMapper.toDto(savedCustomer);
+        return customerServiceImpl2.createCustomer(customerDTO);
     }
 
     @Override
