@@ -21,7 +21,7 @@ import java.util.Map;
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
-    /**
+/**
      * Handles CustomerException.
      *
      * @param ex      The CustomerException
@@ -36,7 +36,12 @@ public class GlobalExceptionHandler {
         body.put("type", "CustomerException");
         body.put("path", request.getDescription(false));
 
-        return new ResponseEntity<>(body, HttpStatus.BAD_REQUEST);
+        HttpStatus status = HttpStatus.BAD_REQUEST;
+        if (ex.getMessage().toLowerCase().contains("not found")) {
+            status = HttpStatus.NOT_FOUND;
+        }
+        
+        return new ResponseEntity<>(body, status);
     }
 
     /**
@@ -78,8 +83,8 @@ public class GlobalExceptionHandler {
         body.put("timestamp", LocalDateTime.now());
 
         // Check if the missing header is x-Bastokor-Adm
-        if ("x-Bastokor-Adm".equalsIgnoreCase(ex.getHeaderName())) {
-            body.put("message", "Required header 'x-Bastokor-Adm' is missing");
+        if ("x-Bastekor-Adm".equalsIgnoreCase(ex.getHeaderName())) {
+            body.put("message", "Required header 'x-Bastekor-Adm' is missing");
             body.put("type", "MissingBastekorAdmHeaderException");
         } else {
             body.put("message", "Required header is missing: " + ex.getHeaderName());

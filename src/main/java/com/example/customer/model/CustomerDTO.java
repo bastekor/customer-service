@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -18,18 +19,21 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Builder
 public class CustomerDTO {
     @Schema(description = "Identificador único del cliente", example = "1")
     private Long id;
     
     @NotBlank(message = "Name cannot be null or empty")
-    @Size(min = 3, message = "Name must be at least 3 characters long")
-    @Pattern(regexp = "^[a-zA-Z0-9 ]*$", message = "Name must contain only alphanumeric characters")
+    @Size(min = 3, max = 100, message = "Name must be between 3 and 100 characters long")
+    @Pattern(regexp = "^[\\p{L}\\p{M}\\s\\-']+$", message = "Name must contain only letters, spaces, hyphens and apostrophes")
     @Schema(description = "Nombre del cliente", example = "Juan Pérez")
     private String name;
     
     @NotBlank(message = "Email cannot be null or empty")
     @Email(message = "Email must be in a valid format")
+    @Size(max = 255, message = "Email must be less than 255 characters")
+    @Pattern(regexp = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$", message = "Email format is invalid")
     @Schema(description = "Correo electrónico del cliente", example = "juan.perez@email.com")
     private String email;
 }

@@ -28,3 +28,8 @@ info:
     name: @project.artifactId@
     description: @project.description@
     version: @project.version@
+
+# Configuración JWT
+jwt:
+  secret: mySecretKeyForJWTTokenGenerationAndValidation123456789
+  expiration: 86400 # 24 horas en segundos
