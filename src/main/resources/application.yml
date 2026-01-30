@@ -35,4 +35,39 @@ logging:
 
 flow-weaver:
   debug:
-    recursive: true
+    recursive: false
+  max.depth: 5
+  business-logs:
+    LINK_001:
+      operation-code: USER_CREATE
+      description: response.description
+      default-description: "Alta de usuario sin datos"
+      value: response.userId
+      default-value: "N/A"
+      exception: exception.message
+      default-exception: "Fallo al crear usuario"
+      #      mode: STATIC
+      data-out:
+        - key: "id"
+          value: response.userId
+          default-value: "0"
+        - key: "status"
+          value: response.status
+          default-value: "UNKNOWN"
+  audit-trails:
+    LINK_001:
+      operation-code: USER_CREATE
+      description: response.description
+      default-description: "Alta de usuario sin datos"
+      value: response.userId
+      default-value: "N/A"
+      exception: exception.message
+      default-exception: "Fallo al crear usuario"
+      #      mode: STATIC
+      data-out:
+        - key: "id"
+          value: response.userId
+          default-value: "0"
+        - key: "status"
+          value: response.status
+          default-value: "UNKNOWN"

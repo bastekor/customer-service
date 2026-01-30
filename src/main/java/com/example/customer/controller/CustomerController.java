@@ -2,6 +2,7 @@ package com.example.customer.controller;
 
 import com.example.customer.model.CustomerDTO;
 import com.example.customer.service.ICustomerService;
+import com.example.customer.service.TestService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -31,6 +32,8 @@ import java.util.List;
 public class CustomerController {
 
     private final ICustomerService customerService;
+
+    private final TestService testService;
 
     /**
      * Obtiene todos los clientes registrados.
@@ -120,5 +123,25 @@ public class CustomerController {
             @RequestParam(name = "exactMatch", required = false, defaultValue = "false") boolean exactMatch) {
 
         return customerService.searchCustomersByName(name, exactMatch);
+    }
+
+    @GetMapping("/customers/test")
+    public String test() throws InterruptedException {
+        testService.tareaAsincrona1();
+        testService.tareaAsincrona2();
+        testService.tareaAsincrona3();
+        testService.tareaAsincrona4();
+        testService.tareaAsincrona5();
+        return "Terminado";
+    }
+
+    @GetMapping("/customers/test2")
+    public String test2() {
+        testService.tareaAsincronaTest2("Hola perra", List.of(
+                new CustomerDTO(1L, "LUIS", "luis@email.com"),
+                new CustomerDTO(2L, "ERIK", "erik@email.com")
+                )
+        );
+        return "Terminado-2";
     }
 }
